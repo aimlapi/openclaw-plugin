@@ -45,6 +45,7 @@
   "files": [
     "dist",
     "agent-skills",
+    "assets/icon.png",
     "openclaw.plugin.json",
     "README.md",
     "LICENSE"

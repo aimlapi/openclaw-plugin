@@ -50,3 +50,13 @@ pnpm exec clawhub package validate .   # ClawHub Plugin Inspector
 To update the skills, change `aimlapiSkills.version` in `package.json` and run `pnpm sync-skills`; the script checks the npm tarball against the registry's sha512.
 
 Every request carries the partner attribution headers `X-AIMLAPI-Source: agent/openclaw` and `X-AIMLAPI-Partner-ID`.
+
+## Releasing to ClawHub
+
+Set the repository Actions secret `CLAWHUB_TOKEN` to a ClawHub token with permission to publish `@aimlapi/openclaw-provider`. The reusable workflow supports tokenless trusted publishing for manual runs only.
+
+1. Bump `version` in `package.json` to an unpublished stable version and merge it into `main`.
+2. To preview, run **Actions → ClawHub Publish → Run workflow** on that commit with **Preview without publishing** checked.
+3. Publish a stable GitHub release for that commit. Use the package version as the tag, with or without `v` (for example, `v1.3.1` or `1.3.1`). The workflow tests, builds, and publishes the tagged commit to ClawHub.
+
+Merging, pushing a tag alone, and publishing a prerelease do not publish to ClawHub. Manual publishing remains available from `main` by unchecking the preview option. Use one publishing method per version.

@@ -1,9 +1,8 @@
 name: ClawHub Publish
 
-# Manual release of @aimlapi/openclaw-provider to ClawHub.
-# Real publishes run from main only. Auth: secrets.CLAWHUB_TOKEN when set,
-# otherwise GitHub OIDC trusted publishing (configure the repo on clawhub.ai).
 on:
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -17,15 +16,33 @@ permissions:
 
 jobs:
   pack:
+    if: github.event_name == 'workflow_dispatch' || (github.repository == 'aimlapi/openclaw-plugin' && !github.event.release.prerelease)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Real publishes only from main
-        if: ${{ !inputs.dry_run && github.ref != 'refs/heads/main' }}
+      - name: Manual publishes only from main
+        if: github.event_name == 'workflow_dispatch' && !inputs.dry_run && github.ref != 'refs/heads/main'
         run: |
           echo "::error::Run a real publish from main (got ${GITHUB_REF})."
           exit 1
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Verify the release commit and package version
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::Release commit must be on main."
+            exit 1
+          fi
+          version=$(jq -er '.version' package.json)
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ || "${TAG#v}" != "$version" ]]; then
+            echo "::error::Expected a stable release tag matching package.json ($version or v$version)."
+            exit 1
+          fi
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -51,7 +68,7 @@ jobs:
       id-token: write
     uses: openclaw/clawhub/.github/workflows/package-publish.yml@9d49df109d4ad3dc8a6ecf05d26b39f46d294721
     with:
-      dry_run: ${{ inputs.dry_run }}
+      dry_run: ${{ github.repository != 'aimlapi/openclaw-plugin' || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
       owner: aimlapi
       package_artifact_name: clawhub-package
     secrets:
