@@ -2,6 +2,9 @@
   "id": "aimlapi",
   "name": "AI/ML API Provider",
   "description": "AI/ML API for OpenClaw: 300+ chat models, video generation, web search, the AI/ML API MCP server and agent skills through one API key.",
+  "homepage": "https://aimlapi.com",
+  "privacyPolicyUrl": "https://aimlapi.com/privacy-policy",
+  "termsOfServiceUrl": "https://aimlapi.com/terms-and-conditions",
   "icon": "https://cdn.prod.website-files.com/65b8f36fa600366bc7cf9a67/68823171a2a0e523e03b0752_Logo%20Icon.png",
   "providers": [
     "aimlapi"
