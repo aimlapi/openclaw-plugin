@@ -1,7 +1,7 @@
 {
   "id": "aimlapi",
-  "name": "AI/ML API Provider",
-  "description": "AI/ML API for OpenClaw: 300+ chat models, video generation, web search, the AI/ML API MCP server and agent skills through one API key.",
+  "name": "AI/ML API Model Provider",
+  "description": "One API key for 300+ chat models, including GPT, Claude, Gemini and DeepSeek, plus video generation and web search.",
   "icon": "https://cdn.prod.website-files.com/65b8f36fa600366bc7cf9a67/68823171a2a0e523e03b0752_Logo%20Icon.png",
   "providers": [
     "aimlapi"
@@ -79,7 +79,7 @@
       "aimlapi"
     ]
   },
-  "version": "1.3.0",
+  "version": "1.3.1",
   "mcpServers": {
     "aimlapi": {
       "transport": "streamable-http",

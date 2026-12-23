@@ -44,7 +44,7 @@ function createAimlapiPayloadWrapper(baseStreamFn: WrapStreamFnContext["streamFn
 
 export default definePluginEntry({
   id: PROVIDER_ID,
-  name: "AI/ML API Provider",
+  name: "AI/ML API Model Provider",
   description: "Chat, model discovery, video generation, web search, the AI/ML API MCP server and agent skills through one AI/ML API key.",
   register(api) {
     api.registerProvider({
